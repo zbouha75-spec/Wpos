@@ -1,0 +1,6 @@
+{
+  "name": "مساعد السبيرة",
+  "description": "مساعد السبيرة الذكي لإدارة المنتجات بالباركود، الفواتير، الزبائن وسجل الديون (الكريدي) بالدينار الجزائري.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,175 @@
+{
+  "entities": {
+    "StoreConfig": {
+      "title": "StoreConfig",
+      "description": "Configuration and identity of the Algerian supérette (store name, region, default credit limit, overdue days, owner PIN).",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "storeName": { "type": "string" },
+        "region": { "type": "string" },
+        "defaultCreditLimitDa": { "type": "number" },
+        "overdueDaysThreshold": { "type": "integer" },
+        "ownerPin": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "FieldValue.serverTimestamp()" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "FieldValue.serverTimestamp()" }
+      },
+      "required": ["userId", "storeName", "region", "defaultCreditLimitDa", "overdueDaysThreshold", "ownerPin", "createdAt", "updatedAt"]
+    },
+    "Product": {
+      "title": "Product",
+      "description": "Store product tracked by EAN-13, EAN-8, or internal 200-299 barcode.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "barcode": { "type": "string" },
+        "nameAr": { "type": "string" },
+        "nameFr": { "type": "string" },
+        "category": { "type": "string" },
+        "purchasePriceDa": { "type": "number" },
+        "sellingPriceDa": { "type": "number" },
+        "quantity": { "type": "number" },
+        "lowStockThreshold": { "type": "number" },
+        "unit": { "type": "string" },
+        "weighedOrInternal": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "FieldValue.serverTimestamp()" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "FieldValue.serverTimestamp()" }
+      },
+      "required": ["userId", "barcode", "nameAr", "category", "purchasePriceDa", "sellingPriceDa", "quantity", "lowStockThreshold", "unit", "weighedOrInternal", "createdAt", "updatedAt"]
+    },
+    "PriceHistory": {
+      "title": "PriceHistory",
+      "description": "Immutable log of product purchase and selling price modifications.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "productId": { "type": "string" },
+        "productName": { "type": "string" },
+        "barcode": { "type": "string" },
+        "oldPurchasePriceDa": { "type": "number" },
+        "newPurchasePriceDa": { "type": "number" },
+        "oldSellingPriceDa": { "type": "number" },
+        "newSellingPriceDa": { "type": "number" },
+        "changedAt": { "type": "string", "format": "date-time", "description": "FieldValue.serverTimestamp()" }
+      },
+      "required": ["userId", "productId", "productName", "barcode", "oldPurchasePriceDa", "newPurchasePriceDa", "oldSellingPriceDa", "newSellingPriceDa", "changedAt"]
+    },
+    "Customer": {
+      "title": "Customer",
+      "description": "Customer profile and credit (كريدي) balance in Algerian Dinars.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "name": { "type": "string" },
+        "phone": { "type": "string" },
+        "debtBalanceDa": { "type": "number" },
+        "creditLimitDa": { "type": "number" },
+        "lastTransactionAt": { "type": "string", "format": "date-time", "description": "FieldValue.serverTimestamp()" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "FieldValue.serverTimestamp()" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "FieldValue.serverTimestamp()" }
+      },
+      "required": ["userId", "name", "debtBalanceDa", "creditLimitDa", "createdAt", "updatedAt"]
+    },
+    "Invoice": {
+      "title": "Invoice",
+      "description": "Completed POS sale invoice paid in cash or credit.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "invoiceNumber": { "type": "string" },
+        "paymentMethod": { "type": "string", "enum": ["CASH", "CREDIT"] },
+        "customerId": { "type": "string" },
+        "customerName": { "type": "string" },
+        "totalDa": { "type": "number" },
+        "itemCount": { "type": "integer" },
+        "itemsPreview": { "type": "string" },
+        "dayKey": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "FieldValue.serverTimestamp()" }
+      },
+      "required": ["userId", "invoiceNumber", "paymentMethod", "totalDa", "itemCount", "itemsPreview", "dayKey", "createdAt"]
+    },
+    "InvoiceLine": {
+      "title": "InvoiceLine",
+      "description": "Individual product line item within an invoice.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "productId": { "type": "string" },
+        "barcode": { "type": "string" },
+        "productName": { "type": "string" },
+        "unit": { "type": "string" },
+        "quantity": { "type": "number" },
+        "unitPriceDa": { "type": "number" },
+        "lineTotalDa": { "type": "number" }
+      },
+      "required": ["userId", "productId", "barcode", "productName", "unit", "quantity", "unitPriceDa", "lineTotalDa"]
+    },
+    "CreditTransaction": {
+      "title": "CreditTransaction",
+      "description": "Ledger entry for customer debt or repayment.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "customerId": { "type": "string" },
+        "customerName": { "type": "string" },
+        "txType": { "type": "string", "enum": ["DEBT", "PAYMENT", "REFUND_CHANGE"] },
+        "amountDa": { "type": "number" },
+        "balanceAfterDa": { "type": "number" },
+        "paymentMethod": { "type": "string", "enum": ["INVOICE", "CASH", "CIB_EDAHABIA", "BARIDIMOB", "ADVANCE_CREDIT"] },
+        "itemsNote": { "type": "string" },
+        "invoiceId": { "type": "string" },
+        "dayKey": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "FieldValue.serverTimestamp()" }
+      },
+      "required": ["userId", "customerId", "customerName", "txType", "amountDa", "balanceAfterDa", "paymentMethod", "dayKey", "createdAt"]
+    },
+    "AuditLog": {
+      "title": "AuditLog",
+      "description": "Immutable log of owner-confirmed deletions and seller escalations.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "logType": { "type": "string", "enum": ["DELETE_PRODUCT", "DELETE_CREDIT", "ESCALATION"] },
+        "targetName": { "type": "string" },
+        "details": { "type": "string" },
+        "confirmedByOwner": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "FieldValue.serverTimestamp()" }
+      },
+      "required": ["userId", "logType", "targetName", "details", "confirmedByOwner", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}/storeConfig/{configId}": {
+      "schema": { "$ref": "#/entities/StoreConfig" },
+      "description": "Store profile and settings scoped to owner account"
+    },
+    "/users/{userId}/products/{productId}": {
+      "schema": { "$ref": "#/entities/Product" },
+      "description": "Supérette product catalog with barcode and stock"
+    },
+    "/users/{userId}/priceHistory/{historyId}": {
+      "schema": { "$ref": "#/entities/PriceHistory" },
+      "description": "Product price modification audit history"
+    },
+    "/users/{userId}/customers/{customerId}": {
+      "schema": { "$ref": "#/entities/Customer" },
+      "description": "Customer credit accounts"
+    },
+    "/users/{userId}/invoices/{invoiceId}": {
+      "schema": { "$ref": "#/entities/Invoice" },
+      "description": "Sales invoices"
+    },
+    "/users/{userId}/invoices/{invoiceId}/lines/{lineId}": {
+      "schema": { "$ref": "#/entities/InvoiceLine" },
+      "description": "Line items for a sales invoice"
+    },
+    "/users/{userId}/creditTransactions/{txId}": {
+      "schema": { "$ref": "#/entities/CreditTransaction" },
+      "description": "Customer debt and repayment ledger"
+    },
+    "/users/{userId}/auditLogs/{logId}": {
+      "schema": { "$ref": "#/entities/AuditLog" },
+      "description": "Owner-confirmed deletions and escalations"
+    }
+  }
+}
